@@ -9,6 +9,17 @@
 
 	let { data }: { data: PageData } = $props()
 
+	// The phone frame is narrower than 3:5. Let Sanity discard the sides
+	// object-cover would clip, keeping the same centered composition.
+	const portraitMedia = '(max-width: 639px) and (max-aspect-ratio: 3/5)'
+	const crop = $derived(urlFor(data.settings.image.asset.url).size(480, 800).fit('crop'))
+	const portrait = $derived(
+		import.meta.env.VITE_VERCEL_IMAGES &&
+			crop.url().startsWith('https://cdn.sanity.io/images/4yxngtwt/production/')
+			? `/_vercel/image?url=${encodeURIComponent(crop.url())}&w=480&q=70`
+			: crop.quality(68).auto('format').url()
+	)
+
 	// Hover state for the hero. We track it in JS instead of using pure CSS
 	// :hover because (a) after `scrollIntoView` the cursor doesn't move, so
 	// CSS :hover never re-evaluates and the pink state sticks; (b) touch
@@ -52,6 +63,10 @@
 		images: [{ url: data.settings.image.asset.url }]
 	}}
 />
+
+<svelte:head>
+	<link rel="preload" as="image" href={portrait} media={portraitMedia} fetchpriority="high" />
+</svelte:head>
 
 <!-- HERO -->
 <main>
@@ -105,18 +120,21 @@
 
 		<!-- Image — behind everything: grayscale → color and transparent → pink border over 2s. -->
 		<figure class="bg-dark absolute inset-0 z-0 h-full w-full p-5 sm:p-10 lg:p-20">
-			<img
-				class="h-full w-full border-2 object-cover {heroHovered
-					? 'border-pink-300'
-					: 'border-transparent grayscale'}"
-				style="transition: filter 2000ms ease-out, border-color 2000ms ease-out;"
-				src={urlFor(data.settings.image.asset.url).width(1024).auto('format').url()}
-				alt="Laila Wolf"
-				width="1024"
-				height="1024"
-				fetchpriority="high"
-				decoding="sync"
-			/>
+			<picture class="contents">
+				<source media={portraitMedia} srcset={portrait} />
+				<img
+					class="h-full w-full border-2 object-cover {heroHovered
+						? 'border-pink-300'
+						: 'border-transparent grayscale'}"
+					style="transition: filter 2000ms ease-out, border-color 2000ms ease-out;"
+					src={urlFor(data.settings.image.asset.url).width(1024).auto('format').url()}
+					alt="Laila Wolf"
+					width="1024"
+					height="1024"
+					fetchpriority="high"
+					decoding="sync"
+				/>
+			</picture>
 		</figure>
 	</section>
 </main>
