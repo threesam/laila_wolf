@@ -1,5 +1,7 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
+	"include": ["src", "vite.config.js", "test/**/*.js", "test/**/*.ts", "test/**/*.svelte"],
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
 	"compilerOptions": {
 		"allowJs": true,
 		"checkJs": true,

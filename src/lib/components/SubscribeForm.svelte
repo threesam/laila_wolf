@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition'
-	import { trackEvent } from '$lib/utils/umami'
-	import { HONEYPOT_FIELD } from '$lib/honeypot'
+	import { trackEvent } from '#lib/utils/umami.ts'
+	import { HONEYPOT_FIELD } from '#lib/honeypot.ts'
 
 	let { endpoint = '/api/subscribe', inputId = 'email' }: { endpoint?: string; inputId?: string } =
 		$props()
@@ -83,9 +83,9 @@
 			class="bg-dark w-full rounded-none border-2 border-gray-300 p-5 text-white placeholder:text-gray-300 focus:border-pink-300 focus:outline-none focus:placeholder:text-gray-300/60"
 		/>
 		{#if message}
-			<span class="bg-dark absolute -bottom-8 left-0 w-max" in:fly={{ x: -30 }} out:fly={{ x: 30 }}
-				>{message}</span
-			>
+			<span class="bg-dark absolute -bottom-8 left-0 w-max" in:fly={{ x: -30 }} out:fly={{ x: 30 }}>
+				{message}
+			</span>
 		{/if}
 	</label>
 	<button

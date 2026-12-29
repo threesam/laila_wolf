@@ -1,8 +1,8 @@
-import { env } from '$env/dynamic/private'
+import { LISTMONK_LIST_UUID, LISTMONK_URL } from '$app/env/private'
 import { error, json } from '@sveltejs/kit'
 import type { RequestEvent, RequestHandler } from './$types'
-import { guardSubmission, isRateLimited } from '$lib/server/subscribe-guard'
-import { HONEYPOT_FIELD } from '$lib/honeypot'
+import { guardSubmission, isRateLimited } from '#lib/server/subscribe-guard.ts'
+import { HONEYPOT_FIELD } from '#lib/honeypot.ts'
 
 // adapter-vercel implements getClientAddress() by returning the RAW
 // x-forwarded-for header, which can be a proxy chain rather than one address.
@@ -52,8 +52,8 @@ export const POST: RequestHandler = async (event) => {
 		error(verdict.status, verdict.message)
 	}
 
-	const url = env.LISTMONK_URL
-	const listUuid = env.LISTMONK_LIST_UUID
+	const url = LISTMONK_URL
+	const listUuid = LISTMONK_LIST_UUID
 	if (!url || !listUuid) error(500, 'newsletter not configured')
 
 	const res = await fetch(`${url.replace(/\/$/, '')}/api/public/subscription`, {

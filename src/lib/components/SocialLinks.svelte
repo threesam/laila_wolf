@@ -44,16 +44,16 @@
 
 {#if links?.length}
 	<div class="grid grid-cols-3 items-center justify-between gap-5 lg:flex">
-		{#each links as { href, title }, i}
-			{@const IconComponent = getIconComponent(title)}
+		{#each links as link, i (link)}
+			{const IconComponent = $derived(getIconComponent(link.title))}
 			<a
 				style={`color: ${color};`}
 				class="flex items-center overflow-hidden rounded-md transition duration-300 hover:scale-90"
 				in:scale={{ delay: (i + 1) * 100 + 500, start: 0 }}
-				{href}
-				aria-label={title}
+				href={link.href}
+				aria-label={link.title}
 				data-umami-event="social-click"
-				data-umami-event-title={title}
+				data-umami-event-title={link.title}
 			>
 				{#if IconComponent}
 					<IconComponent {color} width={size} height={size} />
