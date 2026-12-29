@@ -10,6 +10,14 @@ export default defineConfig({
 		tailwindcss(),
 		sveltekit({
 			preprocess: vitePreprocess(),
+			prerender: {
+				// This image endpoint only exists on the deployed Vercel CDN.
+				handleHttpError({ path, referrer, status, message }) {
+					if (process.env.VERCEL && referrer === '/' && path === '/_vercel/image' && status === 404)
+						return
+					throw new Error(message)
+				}
+			},
 			// Keep the newsletter endpoint on the same Node line as production.
 			adapter: adapter({
 				runtime: 'nodejs24.x',
