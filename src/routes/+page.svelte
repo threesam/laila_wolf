@@ -1,10 +1,10 @@
 <script lang="ts">
 	import SEO from 'svelte-seo'
-	import Sketch from '$lib/components/Sketch.svelte'
-	import SocialLinks from '$lib/components/SocialLinks.svelte'
-	import SubscribeForm from '$lib/components/SubscribeForm.svelte'
-	import { urlFor } from '$lib/utils/sanity'
-	import { trackEvent } from '$lib/utils/umami'
+	import Sketch from '#lib/components/Sketch.svelte'
+	import SocialLinks from '#lib/components/SocialLinks.svelte'
+	import SubscribeForm from '#lib/components/SubscribeForm.svelte'
+	import { urlFor } from '#lib/utils/sanity.ts'
+	import { trackEvent } from '#lib/utils/umami.ts'
 	import type { PageData } from './$types'
 
 	let { data }: { data: PageData } = $props()
@@ -74,13 +74,17 @@
 					<span
 						class="transition-colors duration-[2000ms] ease-out lg:text-right {heroHovered
 							? 'text-pink-300'
-							: 'text-gray-300'}">Laila</span
+							: 'text-gray-300'}"
 					>
+						Laila
+					</span>
 					<span
 						class="transition-colors duration-[2000ms] ease-out lg:text-left {heroHovered
 							? 'text-pink-300'
-							: 'text-gray-300'}">Wolf</span
+							: 'text-gray-300'}"
 					>
+						Wolf
+					</span>
 				</h1>
 			</a>
 			<p

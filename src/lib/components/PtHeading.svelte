@@ -20,6 +20,6 @@
 	let tag = $derived(block.style ?? 'h2')
 </script>
 
-<svelte:element this={tag} class={size[block.authoredStyle ?? tag]}
-	>{@render children?.()}</svelte:element
->
+<svelte:element this={tag} class={size[block.authoredStyle ?? tag]}>
+	{@render children?.()}
+</svelte:element>
