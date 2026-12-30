@@ -44,6 +44,7 @@
 		}
 
 		:global(a) {
+			overflow-wrap: anywhere;
 			@apply border-b-2 border-pink-200 transition-all duration-100;
 
 			&:hover {

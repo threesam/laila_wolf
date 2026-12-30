@@ -54,7 +54,12 @@
 
 	<!-- BIO + back link -->
 	<section class="mx-auto max-w-3xl px-5 py-16 lg:py-24">
-		<a class="text-light/60 hover:text-light text-sm uppercase tracking-widest" href="/">← back</a>
+		<a
+			class="text-light/60 hover:text-light inline-block py-1 text-sm uppercase tracking-widest"
+			href="/"
+		>
+			← back
+		</a>
 
 		{#if founder?.bio}
 			<div class="text-light/90 mt-10">

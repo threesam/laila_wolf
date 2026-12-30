@@ -51,7 +51,10 @@
 	}
 </script>
 
-<form class="flex max-w-full flex-grow flex-col gap-10 lg:flex-row lg:gap-0" onsubmit={submit}>
+<form
+	class="flex max-w-full flex-grow flex-col gap-10 lg:flex-row lg:items-end lg:gap-0"
+	onsubmit={submit}
+>
 	<!--
 		Honeypot. Positioned off-screen rather than `display: none` or
 		`hidden`, because the cheap bots skip anything trivially detectable as
@@ -71,31 +74,38 @@
 			aria-hidden="true"
 		/>
 	</div>
-	<label class="relative" for={inputId}>
+	<div class="relative text-left">
+		<label class="mb-2 block text-white" for={inputId}>email</label>
 		<input
 			type="email"
 			name="email"
 			id={inputId}
 			required
+			autocomplete="email"
 			placeholder="enter email"
 			bind:value={email}
 			disabled={status === 'submitting'}
 			class="bg-dark w-full rounded-none border-2 border-gray-300 p-5 text-white placeholder:text-gray-300 focus:border-pink-300 focus:outline-none focus:placeholder:text-gray-300/60"
 		/>
-		{#if message}
-			<span class="bg-dark absolute -bottom-8 left-0 w-max" in:fly={{ x: -30 }} out:fly={{ x: 30 }}>
-				{message}
-			</span>
-		{/if}
-	</label>
+		<!-- always on the page, so a screen reader hears the message arrive -->
+		<div role="status">
+			{#if message}
+				<span
+					class="bg-dark absolute -bottom-8 left-0 w-max"
+					in:fly={{ x: -30 }}
+					out:fly={{ x: 30 }}
+				>
+					{message}
+				</span>
+			{/if}
+		</div>
+	</div>
 	<button
 		type="submit"
 		data-umami-event="subscribe-click"
 		disabled={status === 'submitting' || !isValid}
 		class={`text-dark border-2 p-5 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 lg:pl-5 ${
-			isValid && status === 'idle'
-				? 'border-pink-300 bg-pink-300'
-				: 'border-gray-300 bg-gray-300 lg:border-none'
+			isValid && status === 'idle' ? 'border-pink-300 bg-pink-300' : 'border-gray-300 bg-gray-300'
 		}`}
 	>
 		{status === 'submitting' ? '…' : 'subscribe'}
